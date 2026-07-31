@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pago con Open Payments</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main>
+    <h1>Enviar dinero</h1>
+    <p class="sub">Interledger &middot; Open Payments</p>
+
+    <div id="alert" class="alert hidden"></div>
+
+    <form id="form">
+      <label>Wallet address destino
+        <input id="receiver" type="url" placeholder="https://ilp.interledger-test.dev/..." required />
+      </label>
+      <label>Monto a debitar
+        <input id="amount" type="number" step="0.01" min="0.01" value="10.00" required />
+      </label>
+      <button type="submit" id="btn">Cotizar pago</button>
+    </form>
+
+    <section id="quote" class="quote hidden">
+      <h2>Confirma antes de pagar</h2>
+      <div class="row"><span>Se debita de tu cuenta</span><strong id="debit"></strong></div>
+      <div class="row"><span>Le llega al destinatario</span><strong id="receive"></strong></div>
+      <p class="note">La conversión y las comisiones se calculan <em>antes</em> de que autorices. Nadie mueve tu dinero sin tu consentimiento explícito.</p>
+      <a id="approve" class="btn-approve" href="#">Autorizar en mi billetera →</a>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
